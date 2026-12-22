@@ -1,4 +1,4 @@
-# Omi 2.0 language specification
+# Omi language specification
 
 [Documentation home](README.md) · [Examples and language guide](Documentation.md)
 

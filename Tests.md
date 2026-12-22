@@ -1,4 +1,4 @@
-# Omi 2.0 native tests
+# Omi native tests
 
 [Documentation home](README.md) · [Language guide](Documentation.md) · [Linter](Linter.md)
 

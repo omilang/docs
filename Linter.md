@@ -1,6 +1,6 @@
-# Omi 2.0 linter
+# Omi linter
 
-[Documentation home](README.md) · [Command-line tools](CLI.md)
+[Documentation home](README.md) · [Fmt](Fmt.md)
 
 `omi lint` performs static analysis without evaluating the program. It accepts a file or recursively scans a directory for Omi source and native test files.
 
@@ -13,7 +13,7 @@ omi lint app.omi --rules=unused-import,prefer-const --fix
 
 | Flag | Behavior |
 | --- | --- |
-| `--level=error` | Select errors only. The default `warning` and accepted values `style` and `security` keep all selected severity categories in 2.0.0 |
+| `--level=error` | Select errors only. The default `warning` and accepted values `style` and `security` keep all selected severity categories |
 | `--rules=rule1,rule2` | Select diagnostic rules. Lexing and parsing errors are reported independently |
 | `--config=PATH`, `--config PATH` | Use a particular configuration file or directory |
 | `--json` | Write the report as JSON |
@@ -56,7 +56,7 @@ enabled = true
 rules = unused-import, prefer-const, trailing-whitespace
 ```
 
-`max_line_length` defaults to 120. A rule set to `false` is disabled. Listing any enabled rules makes the enabled names an allowlist. Severity strings in `[rules]` enable a rule at its built-in severity in 2.0.0. A nonempty CLI `--rules` takes precedence over that selection. The `[auto-fix]` section can disable fixes or limit which rules may apply them when `--fix` is requested. Run `omi fmt` for general formatting.
+`max_line_length` defaults to 120. A rule set to `false` is disabled. Listing any enabled rules makes the enabled names an allowlist. Severity strings in `[rules]` enable a rule at its built-in severity. A nonempty CLI `--rules` takes precedence over that selection. The `[auto-fix]` section can disable fixes or limit which rules may apply them when `--fix` is requested. Run `omi fmt` for general formatting.
 
 ## Diagnostics
 

@@ -2,16 +2,16 @@
 
 [Documentation home](README.md)
 
-## Install Omi 2.0
+## Install Omi
 
-Use Python 3.11 or newer. Once the 2.0.0 package is available on PyPI, install it and check the launcher.
+Use Python 3.11 or newer. Once the package is available on PyPI, install it and check the launcher.
 
 ```bash
 python -m pip install omilang==2.0.0
 omi --version
 ```
 
-The version line should read `Omi 2.0.0`. From a checkout of the Omi 2.0 source, use `python -m pip install -e .` to install the checkout or run `python shell.py` from the repository root in place of `omi`.
+Check that the reported version is `2.0.0`. From a checkout of the Omi source, use `python -m pip install -e .` to install the checkout or run `python shell.py` from the repository root in place of `omi`.
 
 The GitHub release workflow publishes a Linux amd64 container tagged with the release version. With Docker installed, mount the directory containing your program at `/app`.
 
@@ -19,7 +19,7 @@ The GitHub release workflow publishes a Linux amd64 container tagged with the re
 docker run --rm -v "$PWD:/app" ghcr.io/omilang/omi:2.0.0 run hello.omi
 ```
 
-To start the interactive shell, run `omi` locally or `docker run --rm -it ghcr.io/omilang/omi:2.0.0`.
+To start the interactive shell, run `omi` locally or `docker run --rm -it ghcr.io/omilang/omi:2.0.0`. Enter expressions or use `run` and `test` without the `omi` prefix. Press Ctrl+C to exit.
 
 ## Run a program
 
@@ -39,7 +39,20 @@ omi lint hello.omi --level=error
 omi fmt hello.omi
 ```
 
-The first command prints `Hello, world!`. The linter checks the source, and the formatter writes the formatted source back to the file. See the [language guide](Documentation.md) for more examples and the [CLI reference](CLI.md) for check mode and executable builds.
+The first command prints `Hello, world!`. The linter checks the source, and the formatter writes the formatted source back to the file. See the [language guide](Documentation.md) for more examples, [Fmt](Fmt.md) for check mode, and [Build](Build.md) for executable builds.
+
+### Script arguments and flags
+
+```bash
+omi run hello.omi --no-lint
+omi run hello.omi --level=error --fail-fast -- alice --verbose
+```
+
+Put Omi flags after the script path. `--` passes every following token to the script, including names such as `--help`. The [system module](Modules.md#omisystem) exposes these arguments through `args()`, `argv()`, and `parse_args()`.
+
+`run` lints the entry file by default. Lint errors are reported and execution proceeds unless `--fail-fast` is active. `--no-lint` skips this check for one invocation. A standalone `@off lint` directive in the entry file skips it for that source. A successful run returns `0`, an uncaught error returns `1`, and `system.exit(code)` can set an explicit status.
+
+Use `omi --help` (`-h`) for usage and `omi --version` (`-v`) for the installed version. `--debug` (`-d`) prints the evaluated result after a successful run. `--no-colors` disables Omi's ANSI color output.
 
 ## Check a release
 
@@ -59,4 +72,4 @@ omi build tools/release-check.omi -o dist/release-check
 ./dist/release-check 2.0.0 ../VSCode-Extension/package.json dist
 ```
 
-On Windows the output has an `.exe` suffix. See [building executables](CLI.md#build-an-executable) for project roots, resource files, and Python imports.
+On Windows the output has an `.exe` suffix. See [Build](Build.md) for project roots, resource files, and Python imports.

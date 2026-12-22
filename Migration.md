@@ -22,7 +22,7 @@ Update annotations at declarations and function signatures, then update iterable
 
 A trailing colon remains valid on multiline control and test headers that accept an optional colon. Keep the colon when the body starts on the same line, as in `if count == 0: println("empty")`. The colon introducing a type annotation is required when you declare a type.
 
-Prefer `--no-colors`, `--no-lint`, and `--fail-fast` in shell commands and CI. The older CLI spellings are still accepted. In source, `@use failfast` retains its existing spelling.
+Prefer `--no-colors`, `--no-lint`, and `--fail-fast` in shell commands and CI. The older CLI spellings `--nocolors`, `--nolint`, and `--failfast` are still accepted. In source, `@use failfast` retains its existing spelling.
 
 ```bash
 omi fmt src
@@ -30,4 +30,4 @@ omi lint src --level=error
 omi test tests --fail-fast
 ```
 
-See the [language guide](Documentation.md) for 2.0 syntax and the [CLI reference](CLI.md) for the formatter and executable builder.
+See the [language guide](Documentation.md) for 2.0 syntax, [Fmt](Fmt.md) for formatting, and [Build](Build.md) for packaging executables.

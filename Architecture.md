@@ -1,4 +1,4 @@
-# Omi 2.0 architecture
+# Omi architecture
 
 [Documentation home](README.md) · [Language specification](LanguageSpec.md) · [Omi source](https://github.com/OmiLang/Omi/tree/2.0.0)
 

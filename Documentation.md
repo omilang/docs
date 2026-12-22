@@ -1,10 +1,10 @@
-# Omi 2.0 language guide
+# Omi language guide
 
 [Documentation home](README.md) · [Language specification](LanguageSpec.md) · [Standard library](Modules.md)
 
 ## Declarations
 
-Use `var` for a binding you intend to change and `const` for a binding you initialize once. In Omi 2.0 the type follows the name. An uninitialized `var` still needs its annotation when type checking is enabled.
+Use `var` for a binding you intend to change and `const` for a binding you initialize once. In a declaration, the type follows the name. An uninitialized `var` still needs its annotation when type checking is enabled.
 
 ```omi
 var count: int
@@ -124,7 +124,7 @@ end
 
 ### Pattern matching
 
-`match` checks cases in order. Patterns can compare literal values or unpack enum variants. Use `_` as a fallback. The 2.0 linter can flag a valid enum constructor as undefined, so the example skips the automatic lint pass.
+`match` checks cases in order. Patterns can compare literal values or unpack enum variants. Use `_` as a fallback. The linter can flag a valid enum constructor as undefined, so the example skips the automatic lint pass.
 
 ```omi
 @off lint

@@ -1,4 +1,4 @@
-# Omi 2.0 standard library
+# Omi standard library
 
 [Documentation home](README.md) · [Language guide](Documentation.md)
 
@@ -211,7 +211,7 @@ const result: py.number = py.call(math, "sqrt", 81)
 println(result)
 ```
 
-For executables, include dynamically imported libraries with [`--python-module`](CLI.md#build-an-executable).
+For executables, include dynamically imported libraries with [`--python-module`](Build.md#options).
 
 ## omi:color
 
