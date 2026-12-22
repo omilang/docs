@@ -1,186 +1,72 @@
-# Omi Language Specification
+# Omi 2.0 language specification
 
-This document defines the guaranteed language rules for Omi. The detailed reference pages are `Documentation.md`, `Modules.md`, and `Tests.md`; this specification is the behavior contract when a rule needs to be stated briefly and precisely.
+[Documentation home](README.md) · [Examples and language guide](Documentation.md)
 
-## Files and Execution
+## Source files
 
-- Omi source files use the `.omi` extension.
-- Native test files use the `.test.omi` extension.
-- The CLI supports `omi run <file.omi> [flags] [-- args...]`, `omi test <file.test.omi|directory>`, and `omi lint <path>`.
-- Source files are read as `utf-8-sig`, then `utf-8`, then `cp1251`.
-- Execution passes through lexer, parser, preprocessor for `@import`, `@use`, and `@set`, then interpreter.
+The interpreter reads `.omi` source. Native test syntax is available in `.test.omi` files. Files are decoded as UTF-8 with an optional BOM, with CP1251 as a fallback. Preprocessing applies `@set` substitutions, the lexer tokenizes the result, the parser constructs an AST, and the interpreter evaluates it. The CLI can run a separate lint pass before evaluation.
 
-## Syntax
+Statements are separated by line breaks. Parenthesized expressions, argument lists, and collection literals can continue across lines. Line comments begin with `//`. Block comments begin with `/{` and end with `}/`. Strings are double-quoted and support `~name` and `~(expr)` interpolation.
 
-- Statements are separated by newlines.
-- Block constructs use `:` after the header and are closed with `end`.
-- Single-line comments start with `//`.
-- Multiline comments start with `/{` and end with `}/`.
-- Strings are written in double quotes.
-- String interpolation uses `~name` and `~(expr)`.
-- Variables are declared with `var`; constants are declared with `const`.
-- A constant must have an initial value and cannot be reassigned or changed through mutating array operations.
+## Declarations and types
 
-```omi
-var<int> count = 0
-const<string> name = "Omi"
+The declaration forms are `var name: T`, `var name: T = expr`, and `const name: T = expr`. A constant requires an initializer and cannot be reassigned. Indexed assignments and built-in array mutators check whether their target is mutable.
 
-if count == 0:
-    println("zero")
-end
-```
+Types are checked at runtime. Primitive annotations include `int`, `float`, `bool`, `string`, `array`, `dict`, `call`, `null`, `void`, and `every`. `future<T>` describes an asynchronous result. Some modules export qualified annotations such as `fs.handle`, `http.req`, and `py.lib`.
 
-## Types
+- `A | B` accepts either type, and `T?` includes `null`.
+- `[T]` describes an array of elements of type `T`. `[T](n)` adds a positive maximum size to a variable annotation.
+- `type Name = ...` declares a reusable type alias. Generic arguments use `Name<T, U>`.
+- `type Name = {field: T}` describes a dictionary with typed fields. Nullable fields can be omitted. Other fields must be present.
+- `enum Name = {Variant, WithValue(T)}` declares tags and, for payload variants, constructors.
+- `trait Name = {func method(self: T, arg: U): R}` describes matching function signatures.
 
-- Type checking is enabled by default.
-- `@use notypes` disables type checks for the current file.
-- Built-in types are `int`, `float`, `number`, `bool`, `string`, `array`, `dict`, `null`, `void`, `every`, `call`, and `future<T>`.
-- Variable annotations are written as `var<T> name` or `var[T] name` for typed arrays.
-- Array size limits are written after the annotation: `var<int>(5) ids = []`.
-- Union types use `|`; nullable types use `?`.
-- `int?` is equivalent to `int | null`.
-- `void` is allowed only as the return type of a function that does not return a value.
-- `null` is both a value and the type of explicit absence.
-- `every` accepts any value.
-- User-defined types are declared with `type`, `enum`, and `trait`.
-- Generic types are written as `Name<T>` or `Name<T, E>`.
+## Functions and scope
 
-```omi
-type Status = "ok" | "error"
-type User = {
-    name<string>,
-    age<int?>,
-}
+A block function has the form `func name(arg: T): R`, followed by its body and `end`. The arrow form is `func name(arg: T): R -> expr`. Anonymous forms omit the name. Generic parameters follow `func`, as in `func<T> identity(value: T): T -> value`.
 
-enum Result<T, E> = {
-    Ok(T),
-    Err(E)
-}
-```
+Parameters may have defaults, and calls accept positional arguments followed by named arguments. `void` functions can fall through or use bare `return`. An explicit `null` return requires an annotation that admits `null`.
 
-## Values and Operators
+Functions, imported files, test suites and cases, exception clauses, and match cases have their own symbol tables. They can look up declarations in enclosing symbol tables. A new local name can shadow an enclosing name. The loop variable is bound in the current scope. Exception bindings and match captures are available in their respective clauses.
 
-- Arithmetic supports `+`, `-`, `*`, `/`, `%`, and `^`.
-- Comparison supports `==`, `!=`, `<`, `>`, `<=`, and `>=`.
-- Logic supports `and`, `or`, `is`, and `isnt`.
-- Membership uses `in` for arrays, strings, and dictionaries.
-- The ternary operator is written as `value_if_true ~ condition ~ value_if_false`.
-- Null coalescing is written as `left ?? fallback`.
-- Compound assignment is guaranteed for `+=`, `-=`, `*=`, `/=`, and `%=`.
-- Increment/decrement is written as `value++`, `value--`, `++value`, or `--value` on variables and indexed list/dictionary elements; postfix returns the old value and prefix returns the updated value.
-- Indexing and slicing apply to supported collections and strings.
+## Operators and control flow
 
-## Scope
+Operators are listed below from tighter to looser binding. Use parentheses for explicit grouping.
 
-- Each file has its own global scope.
-- Functions, `try/catch/final` blocks, `match case` blocks, tests, and hooks create local scopes for their declarations.
-- Function parameters and captures such as `case Ok(value)` are available only inside their corresponding block.
-- An inner scope can read names from an outer scope.
-- A local declaration with the same name hides the outer name in the current scope.
-- Imported modules are available only through their declared alias.
+| Group | Operators |
+| --- | --- |
+| Access and call | Member access, indexing, slicing, calls, and postfix `++` and `--` |
+| Arithmetic | Exponentiation `^`, unary signs, then `*` `/` `%`, then `+` `-` |
+| Comparison | `==`, `!=`, `<`, `>`, `<=`, `>=`, `in`, with prefix truth tests `is` and `isnt` |
+| Boolean | `and`, `or` |
+| Selection | `??` and `true_value ~ condition ~ false_value` |
 
-## Functions
+Prefix `++` and `--` yield the new value and postfix forms yield the original value. `+=`, `-=`, `*=`, `/=`, and `%=` combine the corresponding operation with assignment.
 
-- A function is declared as `func<Return> name(arg<Type>): ... end`.
-- The short form is written as `func<Return> name(args) -> expr`.
-- `func<void>` does not return a value; bare `return` is allowed.
-- `func<null>` must explicitly return `null`.
-- Parameters may have default values.
-- Calls support positional and named arguments; positional arguments must come first.
+`if`, `elif`, and `else` select a branch. `for n = start to stop step step_value` excludes `stop`, and omitting `step` uses one. `for item in array` iterates through an array. A `while` loop continues while its condition is truthy. Inline loops collect body results, while multiline loops evaluate to `null`.
 
-```omi
-func<int> add(a<int>, b<int> = 1) -> a + b
-println(add(b=2, a=3))
-```
+Most multiline block headers accept an optional final colon. Same-line bodies use a colon separator. Multiline blocks close with `end`. An async group header with a parameter list or inside an async scope requires its final colon.
 
-## Errors
+`match expr` checks `case` clauses in source order. The first matching clause runs. A payload pattern such as `case Ok(value)` binds the payload, and `case _` matches any value.
 
-- Syntax, type, import, indexing, arithmetic, and runtime errors stop the current run unless they are caught.
-- `try/catch/final` catches runtime errors.
-- `final` always runs after `try` or `catch`.
-- If `final` raises an error, that error becomes the result of the block.
-- `throw expr` creates a runtime error with text produced from `expr`.
-- The `catch err` variable is an error object with guaranteed fields `type`, `msg`, and `trace`.
-- The external Python API returns errors as `err`; callers must check the result of `run()`.
+## Errors and cleanup
 
-```omi
-try:
-    throw "bad value"
-catch err:
-    println(err.type)
-    println(err.msg)
-    println(err.trace)
-final:
-    println("done")
-end
-```
+Lexing and parsing errors stop the current source before evaluation. Runtime failures propagate through the current call chain. `try` introduces a protected block, `catch name` receives the error dictionary, and optional `final` runs after the other clauses. A failure from `final` takes precedence over an earlier failure. `throw expr` creates an error using the expression's text.
 
-## Imports and Directives
+`defer expr` queues work on the current defer scope. Registered expressions execute in reverse registration order on exit, including when a return, jump, or failure leaves the scope.
 
-- Directives start with `@` and are processed before execution.
-- Built-in modules are imported as `@import "omi:name" as alias`.
-- User modules are imported by relative path without the extension.
-- A user file can be imported only when it declares `@use module`.
-- Module members are accessed with dot notation: `alias.member`.
-- Types, enums, and traits from a module are available through the module alias prefix.
-- `@set Source as Alias` creates a local alias or name substitution for following code.
-- Guaranteed `@use` modes are `notypes`, `eval`, `debug`, `noecho`, `noasync`, `module`, `nolint`, `json`, `fix`, `failfast`, `level`, `rules`, `config`, and `save`.
-- `@use nolint` disables the automatic pre-run lint check for the current file.
-- Script launch arguments are exposed by `omi:system` as `args()` and `argv()`.
+## Imports and directives
 
-```omi
-@import "omi:system" as sys
-@import "models" as models
-@set models.User as User
-```
+`@import "omi:name" as alias` resolves a built-in module. `@import "relative/path" as alias` looks for a local file with `.omi` appended, relative to the importing source. The interpreter evaluates the file at import time and exposes its declarations under the alias. Imported type names use the same qualification syntax.
 
-## Async
+`@set` performs source substitutions on later lines and can introduce a local name for a qualified type. `@use eval` enables Omi source evaluation with `eval()`. `@use debug` exposes the evaluated result in run mode. Other `@use` directives configure the CLI's [lint](Linter.md) and [test](Tests.md) actions.
 
-- An async function is declared as `async func<T> name(...)`.
-- An async call is written as `async name(...)` and returns `future<T>`.
-- Await is written as `async future_expr` and returns the value from the future.
-- Await is allowed only inside `async func`, `async test`, or an async group body.
-- Calling a synchronous function with `async` is an error.
-- Calling an async function synchronously is an error, except under `@use noasync`.
-- `@use noasync` disables scheduling and runs async code synchronously with a warning.
-- An async group is written as `async name:` or `async name(timeout: seconds):`.
-- `cancel(future_or_group)` cancels a future or group.
+`@off types`, `@off async`, and `@off echo` disable features when evaluated and apply for the remainder of the run. `@off lint` is read by `omi run` before the automatic lint pass.
 
-```omi
-@import "omi:time" as t
+## Async execution
 
-async func<void> wait():
-    var<future<null>> fut = async t.sleep(0.1)
-    async fut
-end
-```
+An async user function is called as `async f(args)`. The call produces a future. An async-capable standard-library function also accepts that form and can be called synchronously without it.
 
-## Match
+`async future_expression` waits for a future in an async function, async group, or async test. A group named with `async name` registers future values scheduled within it and can be supplied to `cancel()`. The `timeout` group option takes seconds. At the end of a successful run the interpreter drains pending tasks.
 
-- `match expr:` selects the first matching `case`.
-- `case literal:` compares by value.
-- `case Variant(name):` checks an enum variant and captures its payload.
-- `case _:` is the fallback case.
-- If no `case` matches and no fallback exists, Omi raises a `Non-exhaustive match` runtime error.
-
-## Tests
-
-- The native test DSL is available only in `.test.omi` files.
-- A test file is built from `suite`, `test`, `async test`, `skip test`, and regular Omi code.
-- `suite "name": ... end` groups tests and may be nested.
-- Hooks are declared only inside `suite`.
-- `test "description": ... end` passes when its body completes without errors and all `expect` statements are truthy.
-- `async test` allows the await form `async future_expr` inside the test body.
-- `skip test` is registered as skipped and does not execute its body.
-- Hooks `before`, `after`, `before_each`, and `after_each` are available inside `suite`.
-- `expect expr` fails when the expression is falsy.
-- `expect expr ~ "message"` adds a message to the assertion error.
-- The runner supports `--failfast`, `--json`, `--save[=path]`, and `--nocolors`.
-
-```omi
-suite "Math":
-    test "adds":
-        expect (2 + 3) == 5
-    end
-end
-```
+With `@off async`, a scheduled call runs synchronously and returns the ordinary result. Awaiting a value is disabled.

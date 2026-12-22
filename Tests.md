@@ -1,250 +1,67 @@
-# Tests
+# Omi 2.0 native tests
 
-> Complete reference for Omi native test syntax and test runner.
+[Documentation home](README.md) · [Language guide](Documentation.md) · [Linter](Linter.md)
 
----
+Save suites in `.test.omi` files. `omi test` accepts a single test file or recursively discovers test files in a directory. Helpers can live in ordinary `.omi` modules and be imported by the suite.
 
-## Navigation
+## Suites and expectations
 
-- [Documentation](Documentation.md) - language syntax and core features
-- [Modules](Modules.md) - built-in modules and APIs
-- [Linter](Linter.md) - static analysis and lint configuration
-- [Tests (this page)](Tests.md) - test DSL, runner, flags and reports
-- [Architecture](Architecture.md) - parser/interpreter internals
+Save the following as `arithmetic.test.omi`.
 
----
+```omi
+suite "Arithmetic"
+    before_each
+        const base: int = 2
+    end
 
-## Overview
+    test "adds two values"
+        expect base + 3 == 5 ~ "the sum should be five"
+    end
 
-Omi includes a native test DSL for files with `.test.omi` extension and a built-in runner:
+    async test "awaits a result"
+        async func square(value: int): int -> value * value
+        const pending: future<int> = async square(base)
+        expect (async pending) == 4
+    end
 
-```bash
-omi test <file.test.omi|directory> [flags]
-```
-
-The runner supports:
-
-- nested suites
-- synchronous and asynchronous tests
-- suite/test hooks
-- skipped tests
-- expectation assertions
-- fail-fast mode
-- JSON report output and file saving
-
----
-
-## Test File Rules
-
-- single test file must end with `.test.omi`
-- directory run includes matching test files recursively
-- test keywords are only valid in test context
-
----
-
-## Test DSL
-
-### Suite
-
-```js
-suite "Math":
-	// tests/hook blocks
+    skip test "future case"
+        expect false
+    end
 end
 ```
 
-Suites can be nested.
-
-### Test
-
-```js
-test "adds two numbers":
-	expect (1 + 1) == 2
-end
-```
-
-### Async Test
-
-```js
-async test "waits for network":
-	var<future<http.req>> fut = async http.get("https://example.com")
-	var<http.req> res = async fut
-	expect res.status == 200
-end
-```
-
-### Skip Test
-
-```js
-skip test "not ready yet":
-	expect false
-end
-```
-
-Marked as skipped and not executed.
-
-### Hooks
-
-Available hook blocks inside suites:
-
-- `before`: run once before suite tests
-- `after`: run once after suite tests
-- `before_each`: run before each test in suite scope
-- `after_each`: run after each test in suite scope
-
-Example:
-
-```js
-suite "Users API":
-	before:
-		println("suite setup")
-	end
-
-	before_each:
-		println("per test setup")
-	end
-
-	test "status endpoint":
-		expect true
-	end
-
-	after_each:
-		println("per test cleanup")
-	end
-
-	after:
-		println("suite cleanup")
-	end
-end
-```
-
-### Expectations
-
-Base form:
-
-```js
-expect <expression>
-```
-
-With message:
-
-```js
-expect <expression> ~ "Custom failure message"
-```
-
-Expectation fails when expression is falsy.
-
----
-
-## CLI Flags
-
 ```bash
-omi test <target> [--failfast] [--json] [--save[=path]] [--nocolors]
+omi test arithmetic.test.omi --no-colors
+omi test tests --fail-fast --json --save=results.json
 ```
 
-Directive aliases for `.test.omi` files:
+`expect` passes when its expression is truthy. A failed expectation ends the test with the optional message after `~`. Parenthesize an awaited expression when comparing its result. A skipped test's body is parsed and listed in the report. Its body and per-test hooks are skipped at runtime. Suites can nest.
 
-```js
-@use json
-@use failfast
-@use save
-@use save as "report.json"
-```
+## Hooks
 
-`@use save` is valid only in `.test.omi` files. Using it in a regular `.omi` file raises a runtime error.
+| Hook | Runs |
+| --- | --- |
+| `before` | Once at the start of the suite |
+| `after` | At the end of the suite after its test loop |
+| `before_each` | Before each active test declared directly in the suite |
+| `after_each` | After each active test whose setup succeeded, including a failed test body |
 
-### `--failfast`
+Declare shared fixtures in `before` and per-test fixtures in `before_each`. A failing `before` is reported as a suite error and ends that suite. A failing `before_each` marks its test as failed and skips its body. A failing `after_each` marks an otherwise passing test as failed. Each nested suite manages its own hooks.
 
-Stops execution after first failed test (or fatal suite failure).
+## Flags and reports
 
-### `--json`
+| Flag | Behavior |
+| --- | --- |
+| `--fail-fast` | Stop after a reported test or suite failure |
+| `--json` | Print the report as JSON instead of the text progress and summary |
+| `--save PATH`, `--save=PATH` | Set the JSON report file path |
+| `--save` | Use the default report file path |
+| `--no-colors` | Disable ANSI color output |
 
-Prints machine-readable JSON report to stdout.
+When tests are discovered, the runner writes JSON even with the default text output. The default names are `<name>-test.json` for `<name>.test.omi` and `<directory>-test.json` for a directory, relative to the working directory. Supply a save path to override the default. Keep test output separate from machine-readable stdout by avoiding stdout writes in tests when using `--json`.
 
-### `--save[=path]`
+For a direct file invocation, `@use failfast`, `@use json`, and `@use save as "report.json"` select the corresponding options. For a directory run, pass them on the command line.
 
-Saves JSON report to file.
+The JSON report has `path`, `failfast`, `stopped_early`, `summary`, and `files`. The summary counts passed, failed, and skipped tests and gives duration in seconds. Each file entry includes its tests, suite errors, and any fatal error. Each test includes its suite path, description, status, duration, and optional error text.
 
-Behavior:
-
-- `--save=report.json`: explicit file path
-- `--save` with single file target: auto-name from test file
-- `--save` with directory target: `<directory>-test.json`
-- `--save` with multi-file context: fallback consolidated filename
-
-### `--nocolors`
-
-Disables ANSI colors in textual test output.
-
-Examples:
-
-```bash
-omi test tests
-omi test tests --failfast
-omi test tests --json
-omi test tests --json --save=tests-report.json
-omi test tests/api --save
-```
-
----
-
-## Output Format
-
-### Text output
-
-Includes:
-
-- suite boundaries
-- each test status marker (`PASS`, `FAIL`, `SKIP`)
-- duration per test
-- formatted runtime/assertion errors
-
-### JSON output
-
-Contains per-file results:
-
-- test records with description/status/duration
-- suite path for each test
-- suite-level errors
-- fatal errors
-- summary counters (`passed`, `failed`, `skipped`)
-- `stopped_early` flag for fail-fast behavior
-
----
-
-## Typical Workflow
-
-### Local development
-
-```bash
-omi test tests
-```
-
-### Debugging a failing subset
-
-```bash
-omi test tests/auth --failfast
-```
-
-### CI mode
-
-```bash
-omi test tests --json --save=test-report.json
-```
-
----
-
-## Lint + Test Pipeline
-
-A practical strict pipeline:
-
-```bash
-omi lint src --level=error
-omi test tests --failfast
-```
-
-Or machine-readable artifacts:
-
-```bash
-omi lint src --json --level=error
-omi test tests --json --save=test-report.json
-```
+Exit status is `0` for a successful run and `1` for failures or runner errors. A directory with no native test files returns `0` and reports zero discovered files. When discovery is required in CI, check that the report's `files` array is populated.
