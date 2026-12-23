@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.png" width="300" alt="Omi logo"></p>
+<img src="logo.png" width="300" alt="Omi logo">
 
 # Omi documentation
 

@@ -9,8 +9,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        {docs.map(({ path }) => (
-          <Route key={path} path={path} element={<App />} />
+        {docs.map(({ path, file }) => (
+          <Route key={path} path={path} element={<App file={file} />} />
         ))}
       </Routes>
     </BrowserRouter>
