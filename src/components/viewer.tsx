@@ -1,11 +1,16 @@
 import MarkdownPreview from "@uiw/react-markdown-preview";
+import { Link } from "react-router";
+import { docs } from "@/config/docs";
 import MermaidDiagram from "./mermaid";
 
 type viewerProps = {
     source: string
+    file: string
 }
 
-export default function Viewer({source}: viewerProps){
+export default function Viewer({ source, file }: viewerProps) {
+    const markdownUrl = new URL(file, window.location.origin);
+
     return (
         <MarkdownPreview
             className="docs-markdown"
@@ -25,6 +30,19 @@ export default function Viewer({source}: viewerProps){
                 .join("");
             }}
             components={{
+                // Map Markdown file links to routes from the docs config, preserving queries and fragments.
+                a({ node: _node, href, ...props }) {
+                    if (href && !/^(?:#|\/\/|[a-z][a-z\d+.-]*:)/i.test(href)) {
+                        const url = new URL(href, markdownUrl);
+                        const page = docs.find(({ file }) => url.pathname === `/${file}`);
+
+                        if (page && url.origin === markdownUrl.origin) {
+                            return <Link to={`${page.path}${url.search}${url.hash}`} {...props} />;
+                        }
+                    }
+
+                    return <a href={href} {...props} />;
+                },
                 pre({ node, ...props }) {
                 const source = node?.properties.dataMermaidSource;
 

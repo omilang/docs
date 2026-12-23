@@ -5,7 +5,7 @@
 Use Python 3.11 or newer. Once the package is available on PyPI, install it and check the launcher.
 
 ```bash
-python -m pip install omilang==2.0.0
+pip install omilang
 omi --version
 ```
 
