@@ -1,6 +1,8 @@
 import MarkdownPreview from "@uiw/react-markdown-preview";
 import Navbar from "./components/navbar";
 import Sidebar from "./components/sidebar";
+import "./lib/syntax";
+import "./markdown.css"
 
 const markdownFiles = import.meta.glob<string>(
   ["../README.md", "../docs/*.md"],
@@ -17,9 +19,9 @@ export default function App({ file }: { file: string }) {
         <Sidebar />
         <article className="min-w-0">
           <MarkdownPreview
+            className="docs-markdown"
             source={markdown}
             wrapperElement={{ "data-color-mode": "dark" }}
-            style={{ backgroundColor: "transparent" }}
           />
         </article>
       </main>

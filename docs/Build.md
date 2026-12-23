@@ -1,6 +1,4 @@
-# Build
-
-[Documentation home](README.md)
+# Omi Build
 
 `omi build` packages an Omi script as a standalone executable.
 

@@ -1,6 +1,4 @@
-# Omi language specification
-
-[Documentation home](README.md) · [Examples and language guide](Documentation.md)
+# Language specification
 
 ## Source files
 

@@ -1,0 +1,20 @@
+
+.docs-markdown.wmde-markdown,
+.docs-markdown.wmde-markdown img,
+.docs-markdown.wmde-markdown table :is(thead, tbody) tr {
+  background-color: transparent;
+}
+
+.docs-markdown.wmde-markdown table {
+  overflow-x: auto;
+}
+
+.docs-markdown.wmde-markdown table :is(th, td) {
+  padding: 0.6rem 0.85rem;
+  border-color: rgb(255 255 255 / 14%);
+}
+
+.docs-markdown.wmde-markdown table th {
+  color: #f3eefb;
+  background-color: rgb(255 255 255 / 6%);
+}

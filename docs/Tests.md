@@ -1,6 +1,4 @@
-# Omi native tests
-
-[Documentation home](README.md) · [Language guide](Documentation.md) · [Linter](Linter.md)
+# Omi Tests
 
 Save suites in `.test.omi` files. `omi test` accepts a single test file or recursively discovers test files in a directory. Helpers can live in ordinary `.omi` modules and be imported by the suite.
 

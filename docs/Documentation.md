@@ -1,7 +1,5 @@
 # Omi language guide
 
-[Documentation home](README.md) · [Language specification](LanguageSpec.md) · [Standard library](Modules.md)
-
 ## Declarations
 
 Use `var` for a binding you intend to change and `const` for a binding you initialize once. In a declaration, the type follows the name. An uninitialized `var` still needs its annotation when type checking is enabled.

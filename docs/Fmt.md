@@ -1,6 +1,4 @@
-# Fmt
-
-[Documentation home](README.md)
+# Omi Fmt
 
 `omi fmt` normalizes indentation and spacing while preserving the source encoding.
 

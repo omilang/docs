@@ -1,6 +1,4 @@
-# Omi standard library
-
-[Documentation home](README.md) · [Language guide](Documentation.md)
+# Standard library
 
 ## Calling modules
 

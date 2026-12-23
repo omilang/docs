@@ -1,7 +1,5 @@
 # Quick start
 
-[Documentation home](README.md)
-
 ## Install Omi
 
 Use Python 3.11 or newer. Once the package is available on PyPI, install it and check the launcher.

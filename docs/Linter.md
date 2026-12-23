@@ -1,6 +1,4 @@
-# Omi linter
-
-[Documentation home](README.md) · [Fmt](Fmt.md)
+# Omi Linter
 
 `omi lint` performs static analysis without evaluating the program. It accepts a file or recursively scans a directory for Omi source and native test files.
 

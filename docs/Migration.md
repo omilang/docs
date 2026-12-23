@@ -1,7 +1,5 @@
 # Migrate from Omi 1.6 to 2.0
 
-[Documentation home](README.md)
-
 Update annotations at declarations and function signatures, then update iterable loops and directives. Angle brackets still enclose generic arguments and generic parameter lists.
 
 | Omi 1.6 | Omi 2.0 |

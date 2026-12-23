@@ -1,6 +1,4 @@
-# Omi architecture
-
-[Documentation home](README.md) · [Language specification](LanguageSpec.md) · [Omi source](https://github.com/OmiLang/Omi/tree/2.0.0)
+# Language architecture
 
 Omi runs on Python 3.11 or newer. The runtime has no third-party dependencies. The optional executable builder uses PyInstaller.
 
