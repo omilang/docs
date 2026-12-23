@@ -10,10 +10,10 @@ Omi is an interpreted language with runtime type checking, asynchronous executio
 | [Language guide](Documentation.md) | Declarations, functions, collections, types, imports, and async |
 | [Language specification](LanguageSpec.md) | Syntax and runtime behavior |
 | [Standard library](Modules.md) | Built-in modules and their APIs |
-| [Fmt](Fmt.md) | Format source files or check formatting |
-| [Build](Build.md) | Package standalone executables with their dependencies |
-| [Linter](Linter.md) | Diagnostics, configuration, and auto-fixes |
-| [Tests](Tests.md) | Native test suites, hooks, and reports |
+| [Omi Tests](Tests.md) | Native test suites, hooks, and reports |
+| [Omi Linter](Linter.md) | Diagnostics, configuration, and auto-fixes |
+| [Omi Fmt](Fmt.md) | Format source files or check formatting |
+| [Omi Build](Build.md) | Package standalone executables with their dependencies |
 | [Migrating to 2.0](Migration.md) | Syntax and command changes from Omi 1.6 |
 | [Architecture](Architecture.md) | Interpreter, tooling, and repository layout |
 
