@@ -1,6 +1,7 @@
 import MarkdownPreview from "@uiw/react-markdown-preview";
 import { Link } from "react-router";
 import { docs } from "@/config/docs";
+import { rehypeSearchAnchors } from "@/lib/docs-search";
 import MermaidDiagram from "./mermaid";
 
 type viewerProps = {
@@ -16,6 +17,7 @@ export default function Viewer({ source, file }: viewerProps) {
             className="docs-markdown"
             source={source}
             wrapperElement={{ "data-color-mode": "dark" }}
+            rehypePlugins={[rehypeSearchAnchors]}
             rehypeRewrite={(node) => {
                 if (node.type !== "element" || node.tagName !== "pre") return;
 

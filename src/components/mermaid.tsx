@@ -5,6 +5,7 @@ mermaid.initialize({
   startOnLoad: false,
   theme: "dark",
   securityLevel: "strict",
+  flowchart: { useMaxWidth: false },
 });
 
 export default function MermaidDiagram({ source }: { source: string }) {
@@ -25,5 +26,5 @@ export default function MermaidDiagram({ source }: { source: string }) {
     return () => diagram.remove();
   }, [source]);
 
-  return <div ref={containerRef} style={{ overflowX: "auto" }} />;
+  return <div ref={containerRef} className="docs-diagram" role="region" aria-label="Mermaid diagram" tabIndex={0} />;
 }
