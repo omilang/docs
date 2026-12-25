@@ -1,3 +1,5 @@
+<img src="/tool-logos/build.png" width="219" alt="">
+
 # Omi Build
 
 `omi build` packages an Omi script as a standalone executable.

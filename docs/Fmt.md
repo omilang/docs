@@ -1,3 +1,5 @@
+<img src="/tool-logos/fmt.png" width="194" alt="">
+
 # Omi Fmt
 
 `omi fmt` normalizes indentation and spacing while preserving the source encoding.

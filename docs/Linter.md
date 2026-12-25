@@ -1,3 +1,5 @@
+<img src="/tool-logos/linter.png" width="255" alt="">
+
 # Omi Linter
 
 `omi lint` performs static analysis without evaluating the program. It accepts a file or recursively scans a directory for Omi source and native test files.
