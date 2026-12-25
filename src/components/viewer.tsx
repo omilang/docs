@@ -47,7 +47,7 @@ export default function Viewer({ source, file }: viewerProps) {
                 },
                 img({ node: _node, src, ...props }) {
                     const isLocal = src && !/^(?:\/\/|[a-z][a-z\d+.-]*:)/i.test(src);
-                    const url = isLocal ? `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}` : src;
+                    const url = isLocal ? `${import.meta.env.BASE_URL}${src.replace(/^(?:\.\/|\/)?(?:public\/)?/, "")}` : src;
 
                     return <img src={url} {...props} />;
                 },
