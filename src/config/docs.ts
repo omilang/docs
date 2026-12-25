@@ -1,4 +1,4 @@
-import { pages } from "./pages";
+import { pages } from "./pages.ts";
 
 export const docs = [
   { title: "Overview", path: pages.ROOT, file: "README.md" },

@@ -1,5 +1,5 @@
 export const images = {
-    ICON: "/icon.png",
-    LOGO: "/logo.png",
-    GITHUB: "/github.svg",
+    ICON: `${import.meta.env.BASE_URL}icon.png`,
+    LOGO: `${import.meta.env.BASE_URL}logo.png`,
+    GITHUB: `${import.meta.env.BASE_URL}github.svg`,
 }

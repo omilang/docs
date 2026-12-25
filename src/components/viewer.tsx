@@ -45,6 +45,12 @@ export default function Viewer({ source, file }: viewerProps) {
 
                     return <a href={href} {...props} />;
                 },
+                img({ node: _node, src, ...props }) {
+                    const isLocal = src && !/^(?:\/\/|[a-z][a-z\d+.-]*:)/i.test(src);
+                    const url = isLocal ? `${import.meta.env.BASE_URL}${src.replace(/^\//, "")}` : src;
+
+                    return <img src={url} {...props} />;
+                },
                 pre({ node, ...props }) {
                 const source = node?.properties.dataMermaidSource;
 
