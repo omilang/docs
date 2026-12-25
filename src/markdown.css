@@ -1,0 +1,42 @@
+
+.docs-markdown.wmde-markdown,
+.docs-markdown.wmde-markdown img,
+.docs-markdown.wmde-markdown table :is(thead, tbody) tr {
+  background-color: transparent;
+}
+
+.docs-markdown.wmde-markdown table {
+  overflow-x: auto;
+}
+
+.docs-markdown.wmde-markdown table :is(th, td) {
+  padding: 0.6rem 0.85rem;
+  border-color: rgb(255 255 255 / 14%);
+}
+
+.docs-markdown.wmde-markdown table th {
+  color: #f3eefb;
+  background-color: rgb(255 255 255 / 6%);
+}
+
+.docs-markdown [data-doc-target] {
+  scroll-margin-top: 1rem;
+  outline: 1px solid rgb(90 210 122 / 55%);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.docs-markdown .docs-diagram {
+  margin-block-end: 1rem;
+  overflow-x: auto;
+}
+
+.docs-markdown .docs-diagram svg {
+  display: block;
+  max-width: none;
+}
+
+.docs-markdown .docs-diagram:focus-visible {
+  outline: 2px solid #5ad27a;
+  outline-offset: 2px;
+}
