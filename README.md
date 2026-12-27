@@ -18,3 +18,19 @@ Omi is an interpreted language with runtime type checking, asynchronous executio
 | [Architecture](docs/Architecture.md) | Interpreter, tooling, and repository layout |
 
 [Source code](https://github.com/OmiLang/Omi) · [VS Code extension](https://github.com/OmiLang/VSCode-Extension) · [Website](https://omilang.fun)
+
+## Markdown badges
+
+Copy the Markdown below the badge you want and paste it under the title or in the tech stack section of your `README.md`.
+
+[![Omi](public/badges/omi-large.svg)](https://omilang.fun)
+
+```markdown
+[![Omi](https://docs.omilang.fun/badges/omi-large.svg)](https://omilang.fun)
+```
+
+[![Omi](public/badges/omi.svg)](https://omilang.fun)
+
+```markdown
+[![Omi](https://docs.omilang.fun/badges/omi.svg)](https://omilang.fun)
+```

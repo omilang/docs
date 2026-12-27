@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="21" viewBox="0 0 64 28" role="img" aria-label="Omi">
+  <rect width="64" height="28" fill="#7955bd"/>
+  <g fill="#fff">
+    <path d="M16 7h7v7a7 7 0 1 1-7-7Zm0 2.5a4.5 4.5 0 1 0 4.5 4.5V9.5Z" fill-rule="evenodd"/>
+    <circle cx="16" cy="14" r="1.8"/>
+    <path d="M30 14a4.25 4.5 0 1 1 8.5 0 4.25 4.5 0 1 1-8.5 0Zm2 0a2.25 2.5 0 1 0 4.5 0 2.25 2.5 0 1 0-4.5 0Z" fill-rule="evenodd"/>
+    <path d="M41 18.5v-9h2l2.5 4 2.5-4h2v9h-2v-5.7l-2.5 3.9-2.5-3.9v5.7Z"/>
+    <path d="M53 9.5h2v9h-2Z"/>
+  </g>
+</svg>
