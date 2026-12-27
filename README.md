@@ -15,6 +15,8 @@ Omi is an interpreted language with runtime type checking, asynchronous executio
 | [Omi Fmt](docs/Fmt.md) | Format source files or check formatting |
 | [Omi Build](docs/Build.md) | Package standalone executables with their dependencies |
 | [Migrating to 2.0](docs/Migration.md) | Syntax and command changes from Omi 1.6 |
+| [AGENTS.md](docs/AGENTS.md) | Project instructions for coding agents |
+| [Skill](docs/Skill.md) | Install and use the Omi language skill for AI agents |
 | [Architecture](docs/Architecture.md) | Interpreter, tooling, and repository layout |
 
 [Source code](https://github.com/OmiLang/Omi) · [VS Code extension](https://github.com/OmiLang/VSCode-Extension) · [Website](https://omilang.fun)

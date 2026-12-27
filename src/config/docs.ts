@@ -12,5 +12,6 @@ export const docs = [
   { title: "Omi Build", path: "/build", file: "docs/Build.md" },
   { title: "Migrating to 2.0", path: "/migration", file: "docs/Migration.md" },
   { title: "AGENTS.md", path: "/agents-md", file: "docs/AGENTS.md" },
+  { title: "Skill", path: "/skill", file: "docs/Skill.md" },
   { title: "Architecture", path: "/architecture", file: "docs/Architecture.md" },
 ] as const;
